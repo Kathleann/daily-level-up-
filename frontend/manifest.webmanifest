@@ -1,0 +1,20 @@
+{
+  "name": "DailyLevel — SYSTEM Daily Check-up",
+  "short_name": "DailyLevel",
+  "description": "Daily check-up, quest harian, To-Do, keuangan, catatan, belajar, dan SYSTEM AI bertema Solo Leveling.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#03060d",
+  "theme_color": "#00d4ff",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

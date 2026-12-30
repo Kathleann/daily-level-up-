@@ -1,0 +1,16 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Secrets & local DB
+.env
+database/*.sqlite3
+
+# Node
+frontend/node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

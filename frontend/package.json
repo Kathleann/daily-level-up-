@@ -1,0 +1,15 @@
+{
+  "name": "dailylevel-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Solo Leveling themed DailyLevel frontend written in HTML, CSS, JavaScript, and TypeScript",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json -w",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

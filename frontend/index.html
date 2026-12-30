@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#00d4ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DailyLevel" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/icons/icon.svg" />
+  <title>DailyLevel — SYSTEM Daily Check-up & Level Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient shadow particles & holographic grid -->
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-emblem">
+          <span class="emblem-core"></span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">DAILY<span>LEVEL</span></div>
+          <div class="brand-sub">[SYSTEM v1.0]</div>
+        </div>
+        <button class="icon-btn mobile-only" id="sidebar-close" title="Tutup Menu">✕</button>
+      </div>
+
+      <!-- Compact Hunter Card in Sidebar -->
+      <div class="sidebar-hunter" id="sidebar-hunter">
+        <div class="sh-top">
+          <div class="rank-badge" id="sb-rank-badge">E</div>
+          <div class="sh-meta">
+            <div class="sh-name" id="sb-hunter-name">Hunter</div>
+            <div class="sh-title" id="sb-hunter-title">Awakened Novice</div>
+          </div>
+          <div class="sh-lvl">LV.<span id="sb-level">1</span></div>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar-fill" id="sb-xp-fill" style="width: 0%"></div>
+        </div>
+        <div class="sh-xp-text">
+          <span id="sb-xp-text">0 / 150 XP</span>
+          <span class="streak-pill" id="sb-streak">🔥 0 hari</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Menu Utama">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">◈</span>
+          <span class="nav-label">Status Window</span>
+        </button>
+        <button class="nav-item" data-view="quests">
+          <span class="nav-icon">⚔</span>
+          <span class="nav-label">Daily Quest</span>
+          <span class="nav-badge" id="nav-quest-badge">0/0</span>
+        </button>
+        <button class="nav-item" data-view="todos">
+          <span class="nav-icon">☰</span>
+          <span class="nav-label">Mission Log</span>
+          <span class="nav-badge" id="nav-todo-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="finance">
+          <span class="nav-icon">◆</span>
+          <span class="nav-label">Keuangan</span>
+        </button>
+        <button class="nav-item" data-view="study">
+          <span class="nav-icon">✧</span>
+          <span class="nav-label">Training Ground</span>
+        </button>
+        <button class="nav-item" data-view="notes">
+          <span class="nav-icon">✦</span>
+          <span class="nav-label">Shadow Grimoire</span>
+        </button>
+        <button class="nav-item" data-view="level">
+          <span class="nav-icon">▲</span>
+          <span class="nav-label">Level & Titles</span>
+          <span class="nav-badge highlight hidden" id="nav-sp-badge">0 SP</span>
+        </button>
+        <button class="nav-item" data-view="chatbot">
+          <span class="nav-icon">◎</span>
+          <span class="nav-label">SYSTEM AI</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-label">Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="db-pill" id="db-status-pill" title="Status Database">
+          <span class="dot"></span>
+          <span id="db-status-text">Checking DB...</span>
+        </div>
+        <button class="ghost-btn full-width" id="btn-open-cmd">
+          <span>⌕ Quick Command</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="sidebar-open" title="Buka Menu">☰</button>
+          <div>
+            <div class="sys-crumb" id="page-crumb">[SYSTEM // STATUS WINDOW]</div>
+            <h1 class="page-title" id="page-title">Status Window</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="hud-chip hide-sm" id="hud-date">—</div>
+          <div class="hud-chip gold-chip hide-sm" id="hud-balance">Rp 0</div>
+          <button class="icon-btn" id="btn-sound-toggle" title="Toggle Suara System">🔊</button>
+          <button class="primary-btn compact" id="btn-quick-checkup">
+            <span>+ Check-up</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="db-warning-banner" class="warning-banner hidden"></div>
+
+      <main class="view-container" id="view-root">
+        <div class="loading-screen">
+          <div class="sys-spinner"></div>
+          <div class="sys-loading-text">[SYSTEM] Menginisialisasi data Hunter...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating SYSTEM AI Chatbot Widget -->
+  <button class="fab-chat" id="fab-chat" title="Buka SYSTEM AI Assistant">
+    <span class="fab-pulse"></span>
+    <span class="fab-icon">◎</span>
+  </button>
+
+  <section class="chat-drawer hidden" id="chat-drawer" aria-label="SYSTEM AI Mini Chat">
+    <div class="chat-drawer-head">
+      <div>
+        <div class="sys-tag">[SYSTEM AI]</div>
+        <div class="drawer-sub" id="drawer-ai-status">Offline Smart Assistant</div>
+      </div>
+      <div class="drawer-actions">
+        <button class="icon-btn" id="btn-drawer-expand" title="Buka Layar Penuh">⤢</button>
+        <button class="icon-btn" id="btn-drawer-close" title="Tutup">✕</button>
+      </div>
+    </div>
+    <div class="chat-drawer-body" id="drawer-chat-messages"></div>
+    <form class="chat-drawer-input" id="drawer-chat-form">
+      <input
+        type="text"
+        id="drawer-chat-text"
+        placeholder="Tanya ringkasan hari ini, belajar, uang..."
+        autocomplete="off"
+      />
+      <button type="submit" class="primary-btn compact">Kirim</button>
+    </form>
+  </section>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="sys-window modal-box" id="modal-box" role="dialog" aria-modal="true">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="modal-header">
+        <div>
+          <div class="sys-tag" id="modal-tag">[SYSTEM]</div>
+          <h2 id="modal-title">Window</h2>
+        </div>
+        <button class="icon-btn" id="modal-close" title="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Command Palette -->
+  <div class="modal-backdrop hidden" id="cmd-backdrop">
+    <div class="sys-window cmd-box">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="cmd-input-row">
+        <span class="sys-tag">[CMD]</span>
+        <input
+          type="text"
+          id="cmd-input"
+          placeholder="Cari menu, catatan, quest, tugas, atau ketik perintah cepat..."
+          autocomplete="off"
+        />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Level Up Celebration Overlay -->
+  <div class="levelup-overlay hidden" id="levelup-overlay">
+    <div class="levelup-card sys-window">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="lu-alert">[NOTIFICATION]</div>
+      <div class="lu-title">LEVEL UP!</div>
+      <div class="lu-levels">
+        <span id="lu-old">LV.1</span>
+        <span class="lu-arrow">➔</span>
+        <span id="lu-new" class="lu-new">LV.2</span>
+      </div>
+      <div class="lu-rank" id="lu-rank">E-Rank Hunter</div>
+      <div class="lu-reward">+3 Stat Points (SP) tersedia di Status Window!</div>
+      <button class="primary-btn" id="lu-close">TERIMA KEKUATAN</button>
+    </div>
+  </div>
+
+  <!-- Hunter Access Gate (Login / Setup Password) -->
+  <div class="auth-gate hidden" id="auth-gate">
+    <div class="sys-window auth-card">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="auth-emblem">
+        <span class="emblem-core"></span>
+      </div>
+      <div class="sys-tag" id="auth-tag">[SYSTEM // ACCESS GATE]</div>
+      <h2 class="auth-title" id="auth-title">Verifikasi Hunter</h2>
+      <p class="muted auth-sub" id="auth-subtitle">Masukkan password atau PIN untuk membuka Status Window.</p>
+      <form id="auth-form" class="stack" style="gap:12px;margin-top:16px">
+        <input
+          type="password"
+          id="auth-password"
+          placeholder="Masukkan Password / PIN"
+          autocomplete="current-password"
+          required
+          minlength="4"
+        />
+        <input
+          type="password"
+          id="auth-password-confirm"
+          class="hidden"
+          placeholder="Ulangi Password / PIN"
+          autocomplete="new-password"
+        />
+        <div class="auth-error hidden" id="auth-error"></div>
+        <button type="submit" class="primary-btn" id="auth-submit-btn">Buka Status Window</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- System Toast Notifications -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="/js/fx.js"></script>
+  <script type="module" src="/dist/main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

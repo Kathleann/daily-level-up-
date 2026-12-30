@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/dist/(.*)", "destination": "/frontend/dist/$1" },
+    { "source": "/js/(.*)", "destination": "/frontend/js/$1" },
+    { "source": "/icons/(.*)", "destination": "/frontend/icons/$1" },
+    { "source": "/manifest.webmanifest", "destination": "/frontend/manifest.webmanifest" },
+    { "source": "/sw.js", "destination": "/frontend/sw.js" },
+    { "source": "/styles.css", "destination": "/frontend/styles.css" },
+    { "source": "/", "destination": "/frontend/index.html" }
+  ]
+}
